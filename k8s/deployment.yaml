@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: github-action-example
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: github-action-example
+  template:
+    metadata:
+      labels:
+        app: github-action-example
+    spec:
+      containers:
+      - name: app
+        image: hencohen888/github-action-example:latest
+        ports:
+        - containerPort: 5000
